@@ -1,0 +1,239 @@
+/* ===== Цвета и шрифты (меняешь здесь — меняется весь сайт) ===== */
+:root {
+  --walnut: #241913;   /* фон: тёмное дерево */
+  --leather: #34251c;  /* блоки: кожа кресла */
+  --brass: #c19a55;    /* акцент: латунь */
+  --brass-dark: #9c7a3c;
+  --paper: #efe6d6;    /* основной текст */
+  --muted: #b5a68f;    /* второстепенный текст */
+
+  --font-display: "Yeseva One", Georgia, serif;
+  --font-body: "Literata", Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--walnut);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+a { color: var(--brass); }
+
+a:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* ===== Шапка ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  background: rgba(36, 25, 19, 0.92);
+  border-bottom: 1px solid var(--leather);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.logo .amp { color: var(--brass); }
+
+.nav { display: none; } /* на телефоне меню скрыто, остаётся кнопка */
+
+.nav a {
+  color: var(--paper);
+  text-decoration: none;
+  margin-left: 28px;
+}
+
+.nav a:hover { color: var(--brass); }
+
+/* ===== Кнопки ===== */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  background: var(--brass);
+  color: var(--walnut);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.btn:hover { background: var(--brass-dark); }
+
+.btn-small { padding: 9px 18px; font-size: 15px; }
+
+/* ===== Главный экран ===== */
+.hero {
+  padding: 56px 16px 72px;
+  text-align: center;
+  border-bottom: 1px solid var(--leather);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 0.95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.amp-big {
+  color: var(--brass);
+  font-size: 1.9em;
+  line-height: 0.9;
+}
+
+.hero-text {
+  max-width: 34ch;
+  margin: 28px auto 32px;
+  color: var(--muted);
+}
+
+.hero-meta {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ===== Общие секции ===== */
+.section {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 64px 16px;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 36px;
+  margin-bottom: 28px;
+}
+
+/* ===== Прайс как меню на доске ===== */
+.price-list { list-style: none; }
+
+.price-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.price-list .dots {
+  flex: 1;
+  border-bottom: 2px dotted var(--brass-dark);
+  transform: translateY(-5px);
+}
+
+.price-list li span:last-child {
+  color: var(--brass);
+  white-space: nowrap;
+}
+
+/* ===== Мастера ===== */
+.barbers {
+  display: grid;
+  gap: 32px;
+}
+
+.photo,
+.barber img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--leather);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.barber h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+}
+
+.barber p { color: var(--muted); }
+
+/* ===== Футер ===== */
+.footer {
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid var(--leather);
+}
+
+/* ===== Отзывы ===== */
+.reviews {
+  display: grid;
+  gap: 24px;                          /* расстояние между отзывами */
+}
+
+blockquote {
+  border-left: 3px solid var(--brass); /* латунная полоска слева */
+  padding: 4px 0 4px 20px;            /* отступ текста от полоски */
+}
+
+blockquote p {
+  margin-bottom: 8px;                 /* отступ между текстом и именем */
+}
+
+cite {
+  font-style: normal;                 /* убираем курсив по умолчанию */
+  color: var(--muted);                /* приглушённый цвет из :root */
+  font-size: 15px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 14px;
+  margin: -16px 0 24px;               /* подтягиваем пометку к заголовку */
+}
+
+/* ===== Контакты ===== */
+.contacts-info p {
+  margin-bottom: 6px;
+}
+
+.map {
+  width: 100%;
+  height: 400px;
+  border: 0;                          /* убираем светлую рамку */
+  margin-top: 24px;
+}
+
+/* ===== Компьютер и планшет (шире 720px) ===== */
+@media (min-width: 720px) {
+  .header { padding: 14px 40px; }
+  .nav { display: block; }
+  .hero { padding: 96px 40px 110px; }
+  .wordmark { font-size: 120px; }
+  .barbers { grid-template-columns: repeat(3, 1fr); }
+  .reviews { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
