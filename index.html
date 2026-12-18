@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Brass & Blade — барбершоп в Алматы</title>
-  <meta name="description" content="Мужские стрижки и борода в Алматы. Онлайн-запись через Telegram.">
+  <meta name="description" content="Мужские стрижки и борода в Алматы. Онлайн-запись на сайте: выбираете услугу, мастера и время, подтверждение в WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -17,10 +18,12 @@
     <a class="logo" href="#top">B<span class="amp">&</span>B</a>
     <nav class="nav">
       <a href="#services">Услуги</a>
+      <a href="#works">Работы</a>
       <a href="#barbers">Мастера</a>
+      <a href="#reviews">Отзывы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="btn btn-small" href="https://t.me/moraxxvi_barber_bot" target="_blank" rel="noopener">Записаться</a>
+    <a class="btn btn-small" id="header-book" href="#booking">Записаться</a>
   </header>
 
   <main id="top">
@@ -32,8 +35,8 @@
         <span class="amp-big">&</span>
         <span>Blade</span>
       </h1>
-      <p class="hero-text">Мужские стрижки, борода и горячее полотенце. Без очереди: выбираете мастера и время прямо в Telegram.</p>
-      <a class="btn" href="https://t.me/moraxxvi_barber_bot" target="_blank" rel="noopener">Записаться онлайн</a>
+      <p class="hero-text">Мужские стрижки, борода и горячее полотенце. Без очереди: выбираете мастера и время прямо на сайте, подтверждение в WhatsApp.</p>
+      <a class="btn" id="hero-book" href="#booking">Записаться онлайн</a>
       <p class="hero-meta">Ежедневно с 10:00 до 21:00</p>
     </section>
 
@@ -50,7 +53,97 @@
       </ul>
     </section>
 
-    <!-- 4. МАСТЕРА -->
+    <!-- 4. РАБОТЫ: фото стрижек с фильтром по мастеру и лайтбоксом (логика — script.js) -->
+    <section class="section" id="works" aria-labelledby="works-title">
+      <h2 id="works-title">Работы</h2>
+      <p class="note">Демо: фото — Unsplash, подписи и мастера вымышленные.</p>
+
+      <div class="chips" id="works-filter" role="group" aria-label="Работы мастера">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">Все</button>
+        <button type="button" class="chip" data-filter="arman" aria-pressed="false">Арман</button>
+        <button type="button" class="chip" data-filter="daniyar" aria-pressed="false">Данияр</button>
+        <button type="button" class="chip" data-filter="timur" aria-pressed="false">Тимур</button>
+      </div>
+
+      <ul class="works-grid" id="works-grid">
+        <li class="work" data-master="daniyar">
+          <button type="button" class="work-open" data-work="daniyar-fade-1" data-style="Низкий фейд" aria-label="Низкий фейд, мастер Данияр — открыть фото">
+            <img src="img/works/daniyar-fade-1.jpg" alt="Мастер машинкой делает фейд на затылке" loading="lazy" decoding="async" width="400" height="400">
+            <span class="work-caption" aria-hidden="true"><span class="work-style">Низкий фейд</span><span class="work-master">Данияр</span></span>
+          </button>
+        </li>
+        <li class="work" data-master="arman">
+          <button type="button" class="work-open" data-work="arman-kids-1" data-style="Детская: зачёс назад" aria-label="Детская: зачёс назад, мастер Арман — открыть фото">
+            <img src="img/works/arman-kids-1.jpg" alt="Мальчик в накидке после стрижки с зачёсом" loading="lazy" decoding="async" width="400" height="400">
+            <span class="work-caption" aria-hidden="true"><span class="work-style">Детская: зачёс назад</span><span class="work-master">Арман</span></span>
+          </button>
+        </li>
+        <li class="work" data-master="timur">
+          <button type="button" class="work-open" data-work="timur-beard-1" data-style="Оформление бороды" aria-label="Оформление бороды, мастер Тимур — открыть фото">
+            <img src="img/works/timur-beard-1.jpg" alt="Мастер ножницами подравнивает бороду клиенту" loading="lazy" decoding="async" width="400" height="400">
+            <span class="work-caption" aria-hidden="true"><span class="work-style">Оформление бороды</span><span class="work-master">Тимур</span></span>
+          </button>
+        </li>
+        <li class="work" data-master="daniyar">
+          <button type="button" class="work-open" data-work="daniyar-crop-1" data-style="Кроп с фейдом" aria-label="Кроп с фейдом, мастер Данияр — открыть фото">
+            <img src="img/works/daniyar-crop-1.jpg" alt="Короткий кроп с фейдом, вид сбоку" loading="lazy" decoding="async" width="400" height="400">
+            <span class="work-caption" aria-hidden="true"><span class="work-style">Кроп с фейдом</span><span class="work-master">Данияр</span></span>
+          </button>
+        </li>
+        <li class="work" data-master="arman">
+          <button type="button" class="work-open" data-work="arman-short-1" data-style="Короткая под ножницы" aria-label="Короткая под ножницы, мастер Арман — открыть фото">
+            <img src="img/works/arman-short-1.jpg" alt="Мастер ножницами укорачивает волосы на затылке" loading="lazy" decoding="async" width="400" height="400">
+            <span class="work-caption" aria-hidden="true"><span class="work-style">Короткая под ножницы</span><span class="work-master">Арман</span></span>
+          </button>
+        </li>
+        <li class="work" data-master="timur">
+          <button type="button" class="work-open" data-work="timur-shave-1" data-style="Опасная бритва" aria-label="Опасная бритва, мастер Тимур — открыть фото">
+            <img src="img/works/timur-shave-1.jpg" alt="Клиент с пеной на лице во время бритья" loading="lazy" decoding="async" width="400" height="400">
+            <span class="work-caption" aria-hidden="true"><span class="work-style">Опасная бритва</span><span class="work-master">Тимур</span></span>
+          </button>
+        </li>
+        <li class="work" data-master="daniyar">
+          <button type="button" class="work-open" data-work="daniyar-classic-1" data-style="Андеркат с бородой" aria-label="Андеркат с бородой, мастер Данияр — открыть фото">
+            <img src="img/works/daniyar-classic-1.jpg" alt="Андеркат: выбритые виски и длинный верх" loading="lazy" decoding="async" width="400" height="400">
+            <span class="work-caption" aria-hidden="true"><span class="work-style">Андеркат с бородой</span><span class="work-master">Данияр</span></span>
+          </button>
+        </li>
+        <li class="work" data-master="arman">
+          <button type="button" class="work-open" data-work="arman-kids-2" data-style="Детская: текстура" aria-label="Детская: текстура, мастер Арман — открыть фото">
+            <img src="img/works/arman-kids-2.jpg" alt="Мальчик в накидке с текстурной стрижкой" loading="lazy" decoding="async" width="400" height="400">
+            <span class="work-caption" aria-hidden="true"><span class="work-style">Детская: текстура</span><span class="work-master">Арман</span></span>
+          </button>
+        </li>
+        <li class="work" data-master="timur">
+          <button type="button" class="work-open" data-work="timur-beard-2" data-style="Борода под ножницы" aria-label="Борода под ножницы, мастер Тимур — открыть фото">
+            <img src="img/works/timur-beard-2.jpg" alt="Чёрно-белое фото: мастер ножницами стрижёт бороду" loading="lazy" decoding="async" width="400" height="400">
+            <span class="work-caption" aria-hidden="true"><span class="work-style">Борода под ножницы</span><span class="work-master">Тимур</span></span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Лайтбокс: крупное фото + запись к мастеру. Наполняет script.js -->
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-style">
+      <div class="lightbox-inner">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Закрыть">×</button>
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" src="" alt="">
+          <figcaption class="lightbox-caption">
+            <span class="lightbox-style" id="lightbox-style"></span>
+            <span class="lightbox-master" id="lightbox-master"></span>
+          </figcaption>
+        </figure>
+        <div class="lightbox-actions">
+          <button type="button" class="lightbox-nav" id="lightbox-prev" aria-label="Предыдущее фото">‹</button>
+          <button type="button" class="btn lightbox-book" id="lightbox-book" data-master="">Записаться</button>
+          <button type="button" class="lightbox-nav" id="lightbox-next" aria-label="Следующее фото">›</button>
+        </div>
+        <p class="lightbox-count" id="lightbox-count" aria-live="polite"></p>
+      </div>
+    </dialog>
+
+    <!-- 5. МАСТЕРА -->
     <section class="section" id="barbers">
       <h2>Мастера</h2>
       <div class="barbers">
@@ -58,41 +151,179 @@
           <img src="img/arman.jpg" alt="Арман" class="photo">
           <h3>Арман</h3>
           <p>Короткие стрижки и детские. 7 лет в профессии.</p>
+          <p class="barber-rating"><span class="star" aria-hidden="true">★</span> 4,9 · <a href="#reviews" class="barber-reviews" data-reviews-master="arman">41 отзывов</a></p>
+          <div class="barber-actions">
+            <a class="btn btn-small barber-book" href="#booking" data-master="arman">Записаться к Арману</a>
+            <a class="barber-works" href="#works" data-works-master="arman">Смотреть работы</a>
+          </div>
         </article>
         <article class="barber">
           <img src="img/daniyar.jpg" alt="Данияр" class="photo">
           <h3>Данияр</h3>
-          <p>Классика и фейды 5 лет.</p>
+          <p>Классика и фейды. 5 лет в профессии.</p>
+          <p class="barber-rating"><span class="star" aria-hidden="true">★</span> 4,9 · <a href="#reviews" class="barber-reviews" data-reviews-master="daniyar">48 отзывов</a></p>
+          <div class="barber-actions">
+            <a class="btn btn-small barber-book" href="#booking" data-master="daniyar">Записаться к Данияру</a>
+            <a class="barber-works" href="#works" data-works-master="daniyar">Смотреть работы</a>
+          </div>
         </article>
         <article class="barber">
           <img src="img/timur.jpg" alt="Тимур" class="photo">
           <h3>Тимур</h3>
           <p>Борода и бритьё опасной бритвой. 3 года.</p>
+          <p class="barber-rating"><span class="star" aria-hidden="true">★</span> 4,8 · <a href="#reviews" class="barber-reviews" data-reviews-master="timur">38 отзывов</a></p>
+          <div class="barber-actions">
+            <a class="btn btn-small barber-book" href="#booking" data-master="timur">Записаться к Тимуру</a>
+            <a class="barber-works" href="#works" data-works-master="timur">Смотреть работы</a>
+          </div>
         </article>
       </div>
     </section>
 
+    <!-- 6. ОНЛАЙН-ЗАПИСЬ (всё содержимое шагов рисует script.js) -->
+    <section class="section booking" id="booking" aria-labelledby="booking-title">
+      <h2 id="booking-title">Онлайн-запись</h2>
+      <p class="note">Демо: расписание вымышленное. Запись уходит сообщением в WhatsApp, мастер подтверждает её в ответ.</p>
 
-    <section class="section" id="reviews">
-  <h2>Отзывы</h2>
-  <p class="note">Примеры отзывов для демо</p>
-  <div class="reviews">
-    <blockquote> 
-    <p>Хожу к Арману уже полгода. Фейд держится две недели, и он всегда помнит, как я стригусь в прошлый раз.</p>
-      <cite>— Нурлан</cite>  
-        </blockquote>
-    <blockquote> 
-      <p>Записался через бота в 11 вечера, утром уже сидел в кресле. Без звонков и ожидания ответа в директе.</p>
-       <cite>— Айдар</cite>
-        </blockquote>
-    <blockquote> 
-      <p>Привёл сына на первую стрижку. Тимур нашёл к нему подход, малой даже не крутился. Теперь ходим вдвоём.</p>
-      <cite>— Руслан</cite>
-       </blockquote>
-  </div>
-</section>
+      <!-- Степпер: показывает, какие шаги уже пройдены -->
+      <ol class="stepper" aria-label="Шаги записи">
+        <li><a href="#step-service" data-step="service"><span class="stepper-num">1</span> Услуга</a></li>
+        <li><a href="#step-master" data-step="master"><span class="stepper-num">2</span> Мастер</a></li>
+        <li><a href="#step-time" data-step="time"><span class="stepper-num">3</span> Время</a></li>
+        <li><a href="#step-contacts" data-step="done"><span class="stepper-num">4</span> Готово</a></li>
+      </ol>
 
-<section class="section" id="contacts">
+      <noscript>
+        <p class="booking-noscript">Для онлайн-записи включите JavaScript или напишите нам в
+          <a href="https://wa.me/77001234567" target="_blank" rel="noopener">WhatsApp</a>.</p>
+      </noscript>
+
+      <div class="booking-steps">
+        <!-- Шаг 1 -->
+        <div class="step" id="step-service">
+          <h3 class="step-title"><span class="step-num">1</span> Услуга</h3>
+          <div class="choice-grid service-grid" id="service-list" role="group" aria-label="Услуга"></div>
+        </div>
+
+        <!-- Шаг 2 -->
+        <div class="step" id="step-master">
+          <h3 class="step-title"><span class="step-num">2</span> Мастер</h3>
+          <div class="choice-grid master-grid" id="master-list" role="group" aria-label="Мастер"></div>
+        </div>
+
+        <!-- Шаг 3 -->
+        <div class="step" id="step-time">
+          <h3 class="step-title"><span class="step-num">3</span> Дата и время</h3>
+          <p class="step-hint">Время Алматы. Длительность зависит от услуги.</p>
+          <div class="day-strip" id="day-list" role="group" aria-label="День"></div>
+          <div class="slot-grid" id="slot-list" role="group" aria-label="Время"></div>
+          <p class="slot-message" id="slot-message" aria-live="polite"></p>
+        </div>
+
+        <!-- Шаг 4 -->
+        <div class="step" id="step-contacts">
+          <h3 class="step-title"><span class="step-num">4</span> Контакты</h3>
+          <div class="fields">
+            <label class="field">
+              <span>Имя</span>
+              <input type="text" id="client-name" name="name" autocomplete="given-name" maxlength="40" placeholder="Как к вам обращаться">
+            </label>
+            <label class="field">
+              <span>Комментарий <small>(необязательно)</small></span>
+              <textarea id="client-comment" name="comment" rows="3" maxlength="300" placeholder="Например: хочу фейд покороче"></textarea>
+            </label>
+          </div>
+
+          <!-- Итоговая карточка -->
+          <div class="summary" id="booking-summary" aria-live="polite">
+            <h4 class="summary-title">Ваша запись</h4>
+            <dl class="summary-list">
+              <div><dt>Услуга</dt><dd id="sum-service">—</dd></div>
+              <div><dt>Мастер</dt><dd id="sum-master">—</dd></div>
+              <div><dt>Дата и время</dt><dd id="sum-time">—</dd></div>
+              <div><dt>Длительность</dt><dd id="sum-duration">—</dd></div>
+              <div><dt>Стоимость</dt><dd id="sum-price">—</dd></div>
+            </dl>
+            <a class="btn btn-wa is-disabled" id="wa-link" role="link" aria-disabled="true" target="_blank" rel="noopener">Записаться через WhatsApp</a>
+            <p class="summary-hint" id="summary-hint"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 7. ОТЗЫВЫ: сводка рейтинга + фильтр по мастеру (логика — script.js) -->
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">Отзывы</h2>
+      <p class="note">Примеры отзывов для демо</p>
+
+      <div class="rating-summary" id="rating-summary">
+        <span class="rating-value">4,9</span>
+        <span class="rating-star" aria-hidden="true">★</span>
+        <span class="rating-count">· 127 отзывов (демо)</span>
+      </div>
+
+      <div class="chips" id="reviews-filter" role="group" aria-label="Отзывы о мастере">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">Все</button>
+        <button type="button" class="chip" data-filter="arman" aria-pressed="false">Арман</button>
+        <button type="button" class="chip" data-filter="daniyar" aria-pressed="false">Данияр</button>
+        <button type="button" class="chip" data-filter="timur" aria-pressed="false">Тимур</button>
+      </div>
+
+      <ul class="reviews" id="reviews-list">
+        <li class="review" data-master="daniyar">
+          <div class="review-head">
+            <span class="stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
+            <span class="review-tag">мастер: Данияр</span>
+          </div>
+          <blockquote><p>Хожу к Данияру уже полгода. Фейд держится две недели, и он всегда помнит, как я стригся в прошлый раз.</p></blockquote>
+          <p class="review-meta"><cite>Нурлан</cite> · <time datetime="2026-12-12">12 декабря 2026</time></p>
+        </li>
+        <li class="review" data-master="timur">
+          <div class="review-head">
+            <span class="stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
+            <span class="review-tag">мастер: Тимур</span>
+          </div>
+          <blockquote><p>Записался через сайт в 11 вечера, утром уже сидел в кресле у Тимура. Борода ровная, без звонков и ожидания ответа в директе.</p></blockquote>
+          <p class="review-meta"><cite>Айдар</cite> · <time datetime="2026-12-09">9 декабря 2026</time></p>
+        </li>
+        <li class="review" data-master="arman">
+          <div class="review-head">
+            <span class="stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
+            <span class="review-tag">мастер: Арман</span>
+          </div>
+          <blockquote><p>Привёл сына на первую стрижку. Арман нашёл к нему подход, малой даже не крутился. Теперь ходим вдвоём.</p></blockquote>
+          <p class="review-meta"><cite>Руслан</cite> · <time datetime="2026-12-05">5 декабря 2026</time></p>
+        </li>
+        <li class="review" data-master="daniyar">
+          <div class="review-head">
+            <span class="stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
+            <span class="review-tag">мастер: Данияр</span>
+          </div>
+          <blockquote><p>Принёс фото классической стрижки с пробором — Данияр сделал один в один и подсказал, как укладывать дома за пару минут.</p></blockquote>
+          <p class="review-meta"><cite>Ерлан</cite> · <time datetime="2026-11-28">28 ноября 2026</time></p>
+        </li>
+        <li class="review" data-master="timur">
+          <div class="review-head">
+            <span class="stars" role="img" aria-label="Оценка 4 из 5">★★★★<span class="star-off">★</span></span>
+            <span class="review-tag">мастер: Тимур</span>
+          </div>
+          <blockquote><p>Первый раз брился опасной бритвой — горячее полотенце, ни одного пореза. Минус звезда: пришлось подождать минут десять.</p></blockquote>
+          <p class="review-meta"><cite>Санжар</cite> · <time datetime="2026-11-21">21 ноября 2026</time></p>
+        </li>
+        <li class="review" data-master="arman">
+          <div class="review-head">
+            <span class="stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
+            <span class="review-tag">мастер: Арман</span>
+          </div>
+          <blockquote><p>Короткая стрижка машинкой за полчаса, аккуратно и без лишних разговоров. То, что нужно перед работой.</p></blockquote>
+          <p class="review-meta"><cite>Дамир</cite> · <time datetime="2026-11-14">14 ноября 2026</time></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 8. КОНТАКТЫ -->
+    <section class="section" id="contacts">
   <h2>Контакты</h2>
   <div class="contacts-info">
     <p>Адрес: г. Алматы, ул. Радостовца, 152</p>
@@ -120,7 +351,7 @@
 
   <footer class="footer">
     <p>Brass & Blade · демо-проект</p>
-    <p>Сайт и бот записи — <a href="https://moraxxvi.github.io" target="_blank" rel="noopener">Мансур</a></p>
+    <p>Сайт и онлайн-запись — <a href="https://moraxxvi.github.io" target="_blank" rel="noopener">Мансур</a></p>
   </footer>
 
 </body>
